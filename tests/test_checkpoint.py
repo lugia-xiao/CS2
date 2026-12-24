@@ -87,10 +87,23 @@ def test_a_checkpoint_directory_is_recognised_by_its_contents():
 
 
 def test_fetch_without_a_record_says_what_to_do():
-    with tempfile.TemporaryDirectory() as d:
-        try:
-            ck.fetch(Path(d) / "nope", record="", log=lambda *a: None)
-        except RuntimeError as e:
-            assert "CS2_CHECKPOINT" in str(e)
-        else:
-            raise AssertionError("fetch with no record should refuse")
+    # ZENODO_RECORD is patched, not just passed as "": fetch falls back to the module constant, so a bare
+    # record="" would start a real 6 GB download. No test in this suite may touch the network.
+    was = ck.ZENODO_RECORD
+    ck.ZENODO_RECORD = ""
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                ck.fetch(Path(d) / "nope", log=lambda *a: None)
+            except RuntimeError as e:
+                assert "CS2_CHECKPOINT" in str(e)
+            else:
+                raise AssertionError("fetch with no record should refuse")
+    finally:
+        ck.ZENODO_RECORD = was
+
+
+def test_the_published_record_is_configured():
+    # the published default, so a fresh clone needs no configuration; checked without contacting Zenodo
+    assert ck.ZENODO_RECORD == "25611710"
+    assert ck.ZENODO_API.format(record=ck.ZENODO_RECORD).startswith("https://zenodo.org/api/records/")
