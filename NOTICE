@@ -1,0 +1,40 @@
+CS2 — third-party notices
+=========================
+
+The code in this repository is licensed under the MIT License (see LICENSE). The model weights it
+downloads are NOT: they are a derivative of someone else's model, and the terms below travel with them to
+everyone you pass them on to.
+
+Model weights
+-------------
+The published checkpoint is a fine-tune of
+
+    vandijklab/C2S-Scale-Gemma-2-2B
+    https://huggingface.co/vandijklab/C2S-Scale-Gemma-2-2B
+    Licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+which is itself derived from Google's Gemma-2. The weights distributed with this project are therefore:
+
+  * licensed CC-BY-4.0, inherited from the base model, with attribution to the van Dijk Lab; and
+  * a "Model Derivative" under the Gemma Terms of Use (https://ai.google.dev/gemma/terms), so those terms
+    and the Gemma Prohibited Use Policy (https://ai.google.dev/gemma/prohibited_use_policy) apply to the
+    weights, to any further fine-tune of them, and to anyone who receives them from you. If you
+    redistribute them you must pass these terms along and state that the files were modified.
+
+The MIT License in LICENSE covers this repository's source code only. It grants no rights in the weights.
+
+Training data
+-------------
+The labels the model was fine-tuned on were produced from 21 public spatial-transcriptomics datasets,
+listed in the companion repository CS2_reproducible
+(https://github.com/lugia-xiao/CS2_reproducible, post_training/codes/slurm/train60_datasets.txt), using GITIII (https://github.com/lugia-xiao/GITIII)
+under its own licence. Each source dataset carries its own licence and terms of use; at least one dataset
+in the full collection is CC-BY-NC-4.0. Check the terms of the datasets that matter to you before putting
+the weights, or anything derived from them, to commercial use.
+
+No patient-level or identifiable data is distributed here. Only model weights and code are.
+
+Citation
+--------
+If you use this, please cite the C2S-Scale paper, the GITIII paper, and the source datasets alongside this
+work.

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the archived model record below."
+title: "CS2"
+abstract: "Teaching a cell-sentence language model to infer a cell's gene expression from its spatial neighbourhood."
+authors:
+  - family-names: Xiao
+    given-names: Xiao
+    orcid: "https://orcid.org/0009-0007-0157-0573"
+repository-code: "https://github.com/lugia-xiao/CS2"
+license: MIT
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25611709
+    description: "Cell Sentence Spatial - the archived model weights (concept DOI, always the latest version)"
+  - type: doi
+    value: 10.5281/zenodo.25611710
+    description: "Cell Sentence Spatial - the model weights used by this code (version DOI)"
+references:
+  - type: software
+    title: "Cell Sentence Spatial: Teaching Large Language Models Spatial Intercellular Regulatory Relationships"
+    authors:
+      - family-names: Xiao
+        given-names: Xiao
+    doi: 10.5281/zenodo.25611710
+    year: 2026
