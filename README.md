@@ -21,6 +21,8 @@ The first `predict` downloads the weights (CC-BY-4.0) — a 6.1 GB zip, unpacked
 into `~/.cache/cs2`; allow ~13 GB free while it unpacks — and verifies them against the MD5 the record
 publishes. Already have them? Point at them with `--checkpoint DIR` or `export CS2_CHECKPOINT=DIR`.
 
+The checkpoint is available at https://drive.google.com/file/d/14RfnA1NHbmUqrAQq-ss9Xb6xfl0W8d2-/view?usp=sharing
+
 ## Your data
 
 One h5ad per tissue section, with:
