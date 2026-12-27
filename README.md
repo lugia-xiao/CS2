@@ -9,9 +9,6 @@ gene names, its distance in micrometres, whether it touches the central cell, an
 the cell type's average expression. **The central cell's own expression is never in the prompt**, so the
 answer is an inference from the surroundings rather than a read-out of the measurement.
 
-This repository is the inference side. To rebuild the model from public data, see
-[**CS2_reproducible**](https://github.com/lugia-xiao/CS2_reproducible).
-
 ```bash
 pip install -e .                       # or: pip install -r requirements.txt
 
@@ -20,8 +17,7 @@ cs2 inspect --h5ad demo_section.h5ad                        # no model needed
 cs2 predict --h5ad demo_section.h5ad --cells @cells.txt --genes CD3E,KRT14,COL1A1 --out preds.csv
 ```
 
-The first `predict` downloads the weights from Zenodo
-([10.5281/zenodo.25611710](https://doi.org/10.5281/zenodo.25611710), CC-BY-4.0) — a 6.1 GB zip, unpacked
+The first `predict` downloads the weights (CC-BY-4.0) — a 6.1 GB zip, unpacked
 into `~/.cache/cs2`; allow ~13 GB free while it unpacks — and verifies them against the MD5 the record
 publishes. Already have them? Point at them with `--checkpoint DIR` or `export CS2_CHECKPOINT=DIR`.
 
@@ -173,8 +169,7 @@ model, so they need no checkpoint and no GPU; the 8 that need a tokenizer skip w
 
 ## Licence
 
-The code is MIT (`LICENSE`). **The weights are not**, and they are archived separately at
-[10.5281/zenodo.25611710](https://doi.org/10.5281/zenodo.25611710) under CC-BY-4.0. They are a fine-tune of
+The code is MIT (`LICENSE`). **The weights are not**, and they are archived separately under CC-BY-4.0. They are a fine-tune of
 [`vandijklab/C2S-Scale-Gemma-2-2B`](https://huggingface.co/vandijklab/C2S-Scale-Gemma-2-2B) (CC-BY-4.0),
 itself derived from Gemma-2, so they are distributed under CC-BY-4.0 *and* as a Model Derivative under the
 [Gemma Terms of Use](https://ai.google.dev/gemma/terms) — those terms and the Gemma Prohibited Use Policy
